@@ -1,0 +1,96 @@
+<div class="ticket-form-page">
+  <a routerLink="/tickets" class="back">← Back to Tickets</a>
+
+  <h2>{{ isEdit ? 'Edit Ticket' : 'New Ticket' }}</h2>
+
+  @if (error()) {
+    <p class="error">{{ error() }}</p>
+  }
+
+  <form [formGroup]="ticketForm" (ngSubmit)="submit()">
+    <div class="field">
+      <label for="title">Title *</label>
+      <input id="title" type="text" formControlName="title" />
+      @if (ticketForm.controls.title.touched && ticketForm.controls.title.invalid) {
+        <small class="field-error">
+          @if (ticketForm.controls.title.errors?.['required']) {
+            Title is required.
+          } @else if (ticketForm.controls.title.errors?.['minlength']) {
+            Title must be at least 3 characters.
+          } @else if (ticketForm.controls.title.errors?.['consecutiveSpaces']) {
+            Title cannot contain consecutive spaces.
+          } @else if (ticketForm.controls.title.errors?.['valueExists']) {
+            A ticket with this title already exists.
+          }
+        </small>
+      }
+    </div>
+
+    <div class="field">
+      <label for="description">Description</label>
+      <textarea id="description" rows="5" formControlName="description"></textarea>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="status">Status *</label>
+        <select id="status" formControlName="status">
+          @for (s of statuses; track s) {
+            <option [value]="s">{{ s }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="priority">Priority *</label>
+        <select id="priority" formControlName="priority">
+          @for (p of priorities; track p) {
+            <option [value]="p">{{ p }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="tags">Tags</label>
+      <app-tag-picker id="tags" formControlName="tags" placeholder="Add a tag…"></app-tag-picker>
+    </div>
+
+    <div class="field">
+      <label>Checklist</label>
+      <div formArrayName="checklist">
+        @for (item of checklist.controls; track $index) {
+          <div class="checklist-item" [formGroupName]="$index">
+            <input type="checkbox" formControlName="done" />
+            <input type="text" formControlName="text" placeholder="Checklist item" />
+            <button type="button" class="btn-remove" (click)="removeChecklistItem($index)">×</button>
+          </div>
+        }
+      </div>
+      <button type="button" class="btn-add" (click)="addChecklistItem()">+ Add item</button>
+    </div>
+
+    <div class="field">
+      <label for="projectId">Project *</label>
+      <select id="projectId" formControlName="projectId">
+        <option [ngValue]="null" disabled>Select a project</option>
+        @for (project of projects(); track project.id) {
+          <option [ngValue]="project.id">{{ project.name }}</option>
+        }
+      </select>
+      @if (ticketForm.controls.projectId.touched && ticketForm.controls.projectId.invalid) {
+        <small class="field-error">Project is required.</small>
+      }
+    </div>
+
+    <div class="actions">
+      @if (ticketForm.errors?.['criticalDescription']) {
+        <small class="field-error">CRITICAL priority requires a description of at least 20 characters.</small>
+      }
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Saving…' : (isEdit ? 'Update' : 'Create') }}
+      </button>
+      <a routerLink="/tickets" class="cancel">Cancel</a>
+    </div>
+  </form>
+</div>

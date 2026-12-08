@@ -1,0 +1,62 @@
+<div class="dashboard">
+  <div class="header">
+    <h2>Dashboard</h2>
+    <a routerLink="/tickets/new" class="btn-primary">New Ticket</a>
+  </div>
+
+  @if (loading()) {
+    <p class="loading">Loading stats…</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+  } @else {
+    <div class="stats-grid">
+      <div class="stat-card card">
+        <span class="stat-value">{{ totalTickets() }}</span>
+        <span class="stat-label">Total Tickets</span>
+      </div>
+      <div class="stat-card card">
+        <span class="stat-value">{{ openTickets() }}</span>
+        <span class="stat-label">Open / In Progress</span>
+      </div>
+      <div class="stat-card card">
+        <span class="stat-value">{{ criticalTickets() }}</span>
+        <span class="stat-label">Critical Priority</span>
+      </div>
+      <div class="stat-card card">
+        <span class="stat-value">{{ resolvedTickets() }}</span>
+        <span class="stat-label">Resolved / Closed</span>
+      </div>
+    </div>
+
+    <div class="columns">
+      <section class="card breakdown">
+        <h3>Tickets by Status</h3>
+        <ul>
+          @for (s of statusBreakdown(); track s.status) {
+            <li>
+              <span>{{ s.status }}</span>
+              <strong>{{ s.count }}</strong>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <section class="card recent">
+        <h3>Recent Tickets</h3>
+        @if (recentTickets().length === 0) {
+          <p class="text-muted">No tickets yet.</p>
+        } @else {
+          <ul>
+            @for (t of recentTickets(); track t.id) {
+              <li>
+                <a [routerLink]="['/tickets', t.id]">{{ t.title }}</a>
+                <span class="badge" [class]="'badge badge-' + priorityClass(t.priority)">{{ t.priority }}</span>
+                <small class="text-muted">{{ t.createdAt | date: 'mediumDate' }}</small>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+  }
+</div>

@@ -1,0 +1,80 @@
+.project-detail {
+  padding: 1.5rem;
+
+  .back {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: #1976d2;
+    text-decoration: none;
+  }
+
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    h2 {
+      margin: 0;
+    }
+
+    .status {
+      padding: 0.2rem 0.6rem;
+      background: #e3f2fd;
+      color: #1565c0;
+      border-radius: 12px;
+      font-size: 0.85rem;
+    }
+
+    .btn-edit {
+      margin-left: auto;
+      padding: 0.4rem 1rem;
+      background: #1976d2;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+    }
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0.25rem;
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 1.5rem;
+
+    button {
+      padding: 0.6rem 1.25rem;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      cursor: pointer;
+      font: inherit;
+
+      &.active {
+        border-bottom-color: #1976d2;
+        color: #1976d2;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .tab-content {
+    dl {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 0.75rem;
+
+      dt {
+        font-weight: 600;
+      }
+
+      dd {
+        margin: 0;
+      }
+    }
+  }
+
+  .error {
+    color: #d32f2f;
+  }
+}
