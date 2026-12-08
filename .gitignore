@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
 
 # Compiled output
@@ -40,5 +41,46 @@ testem.log
 __screenshots__/
 
 # System files
+=======
+
+# =========================
+# Angular Frontend
+# =========================
+node_modules/
+dist/
+.angular/
+.cache/
+
+# =========================
+# Spring Boot Backend
+# =========================
+target/
+*.class
+*.jar
+*.war
+
+# =========================
+# IDE
+# =========================
+.idea/
+.vscode/
+*.iml
+
+# =========================
+# Logs
+# =========================
+*.log
+
+# =========================
+# Environment files
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# OS generated files
+# =========================
+>>>>>>> e0ad319f314f07c5d2e8335d60ddba1e8d361ded
 .DS_Store
 Thumbs.db
