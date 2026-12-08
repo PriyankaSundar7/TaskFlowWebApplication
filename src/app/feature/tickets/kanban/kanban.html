@@ -1,0 +1,38 @@
+<div class="kanban-page">
+  <div class="header">
+    <h2>Kanban Board</h2>
+    <div>
+      <span class="text-muted">{{ totalTickets() }} tickets</span>
+      <a routerLink="/tickets" class="btn-secondary">List view</a>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <p class="loading">Loading board…</p>
+  } @else {
+    <div class="board">
+      @for (col of columnsWithTickets(); track col.status) {
+        <div
+          class="column"
+          [class.drag-over]="dragOverColumn() === col.status"
+          (dragover)="onDragOver($event, col.status)"
+          (dragleave)="onDragLeave()"
+          (drop)="onDrop($event, col.status)"
+        >
+          <div class="column-header">
+            <h3>{{ col.label }}</h3>
+            <span class="count">{{ col.tickets.length }}</span>
+          </div>
+          <div class="column-body">
+            @for (ticket of col.tickets; track ticket.id) {
+              <app-ticket-card [ticket]="ticket" />
+            }
+            @if (col.tickets.length === 0) {
+              <p class="empty">Drop tickets here</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

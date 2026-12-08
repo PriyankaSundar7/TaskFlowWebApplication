@@ -1,0 +1,53 @@
+<div class="register-container">
+  <h2>Create Account</h2>
+
+  @if (success()) {
+    <p class="success-msg">Registration successful! Redirecting to login…</p>
+  } @else {
+    <form [formGroup]="registerForm" (ngSubmit)="submit()">
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" type="text" formControlName="username" />
+        @if (username.touched && username.invalid) {
+          <small class="error">Username is required (min 3 chars)</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" formControlName="email" />
+        @if (email.touched && email.invalid) {
+          <small class="error">Valid email is required</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" formControlName="password" />
+        @if (password.touched && password.invalid) {
+          <small class="error">Password must be at least 6 characters</small>
+        }
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm Password</label>
+        <input id="confirmPassword" type="password" formControlName="confirmPassword" />
+        @if (confirmPassword.touched && confirmPassword.hasError('mismatch')) {
+          <small class="error">Passwords do not match</small>
+        }
+      </div>
+
+      @if (error()) {
+        <p class="error">{{ error() }}</p>
+      }
+
+      <button type="submit" [disabled]="loading()">
+        {{ loading() ? 'Registering…' : 'Register' }}
+      </button>
+    </form>
+
+    <p class="login-link">
+      Already have an account? <a routerLink="/login">Login</a>
+    </p>
+  }
+</div>
